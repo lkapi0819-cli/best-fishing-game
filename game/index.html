@@ -600,14 +600,14 @@ function stars(n,x,y,size){
 }
 function drawHUD(){
   if(G.mode==='title')return;
-  panel(16,14,430,58);
-  text('◉ '+G.coins,38,44,27,'#ffd94d','left',900);
-  text('coins',118,46,15,'#ffe9bd','left',600);
-  text('🐟 '+G.caught+' caught',196,44,20,'#eaf6ff','left',800);
+  panel(16,14,492,58);
+  text('◉ '+G.coins,36,44,26,'#ffd94d','left',900);
+  text('coins',140,46,15,'#ffe9bd','left',600);
+  text('🐟 '+G.caught+' caught',208,44,20,'#eaf6ff','left',800);
   const urgent=G.timeLeft<30;
-  text('☀ '+fmtTime(G.timeLeft),352,44,24,urgent?'#ff8fa3':'#ffd9a0','center',900);
-  ctx.fillStyle='rgba(255,255,255,.16)';rr2(28,64,406,5,3);ctx.fill();
-  ctx.fillStyle=urgent?'#ff5d73':'#ffb45e';rr2(28,64,406*clamp(G.timeLeft/180,0,1),5,3);ctx.fill();
+  text('☀ '+fmtTime(G.timeLeft),432,44,24,urgent?'#ff8fa3':'#ffd9a0','center',900);
+  ctx.fillStyle='rgba(255,255,255,.16)';rr2(28,64,468,5,3);ctx.fill();
+  ctx.fillStyle=urgent?'#ff5d73':'#ffb45e';rr2(28,64,468*clamp(G.timeLeft/180,0,1),5,3);ctx.fill();
   // catch log
   panel(1012,14,252,196);
   text("TODAY'S LOG",1032,40,16,'#ffd9a0','left',900);
@@ -703,9 +703,9 @@ function drawTitle(){
   // species dex strip
   text('IN THESE WATERS',334,516,14,'#ffd9a0','center',900);
   SPECIES.forEach((s,i)=>{
-    const x=112+i*89;
+    const x=124+i*84;
     drawFish({s,x,y:552,dir:1,size:.62,ph:G.t*4+i*1.3},1);
-    stars(s.rarity,x,584,11);
+    stars(s.rarity,x-28,584,11);
   });
   const pulse=1+Math.sin(G.t*3.4)*.025;
   ctx.save();ctx.translate(334,624);ctx.scale(pulse,pulse);
